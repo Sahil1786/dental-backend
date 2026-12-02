@@ -3137,38 +3137,70 @@ function isValidTimeZone(value: string): boolean {
   }
 }
 
+// function setSessionCookie(response: Response, token: string): void {
+//   const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
+//   response.append(
+//     "Set-Cookie",
+//     `${sessionCookieName}=${token}; HttpOnly; SameSite=Strict; Path=/api/v1; Max-Age=${sessionLifetimeDays * 24 * 60 * 60}${secure}`
+//   );
+// }
+
+// function clearSessionCookie(response: Response): void {
+//   const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
+//   response.append(
+//     "Set-Cookie",
+//     `${sessionCookieName}=; HttpOnly; SameSite=Strict; Path=/api/v1; Max-Age=0${secure}`
+//   );
+// }
+
+// function setPatientSessionCookie(response: Response, token: string): void {
+//   const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
+//   response.append(
+//     "Set-Cookie",
+//     `${patientSessionCookieName}=${token}; HttpOnly; SameSite=Strict; Path=/api/v1/patient; Max-Age=${patientSessionLifetimeDays * 24 * 60 * 60}${secure}`
+//   );
+// }
+
+// function clearPatientSessionCookie(response: Response): void {
+//   const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
+//   response.append(
+//     "Set-Cookie",
+//     `${patientSessionCookieName}=; HttpOnly; SameSite=Strict; Path=/api/v1/patient; Max-Age=0${secure}`
+//   );
+// }
+function cookieAttributes(path: string, maxAgeSeconds: number): string {
+  const isProd = process.env.NODE_ENV === "production";
+  const sameSite = isProd ? "SameSite=None; Secure" : "SameSite=Lax";
+  return `HttpOnly; ${sameSite}; Path=${path}; Max-Age=${maxAgeSeconds}`;
+}
+
 function setSessionCookie(response: Response, token: string): void {
-  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
   response.append(
     "Set-Cookie",
-    `${sessionCookieName}=${token}; HttpOnly; SameSite=Strict; Path=/api/v1; Max-Age=${sessionLifetimeDays * 24 * 60 * 60}${secure}`
+    `${sessionCookieName}=${token}; ${cookieAttributes("/api/v1", sessionLifetimeDays * 24 * 60 * 60)}`
   );
 }
 
 function clearSessionCookie(response: Response): void {
-  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
   response.append(
     "Set-Cookie",
-    `${sessionCookieName}=; HttpOnly; SameSite=Strict; Path=/api/v1; Max-Age=0${secure}`
+    `${sessionCookieName}=; ${cookieAttributes("/api/v1", 0)}`
   );
 }
 
 function setPatientSessionCookie(response: Response, token: string): void {
-  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
   response.append(
     "Set-Cookie",
-    `${patientSessionCookieName}=${token}; HttpOnly; SameSite=Strict; Path=/api/v1/patient; Max-Age=${patientSessionLifetimeDays * 24 * 60 * 60}${secure}`
+    `${patientSessionCookieName}=${token}; ${cookieAttributes("/api/v1/patient", patientSessionLifetimeDays * 24 * 60 * 60)}`
   );
 }
 
 function clearPatientSessionCookie(response: Response): void {
-  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
   response.append(
     "Set-Cookie",
-    `${patientSessionCookieName}=; HttpOnly; SameSite=Strict; Path=/api/v1/patient; Max-Age=0${secure}`
+    `${patientSessionCookieName}=; ${cookieAttributes("/api/v1/patient", 0)}`
   );
 }
-
 class BookingConflictError extends Error {}
 
 class AmbiguousPatientMatchError extends Error {}
