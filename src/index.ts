@@ -31,7 +31,7 @@ declare global {
 const app = express();
 const prisma = new PrismaClient();
 const port = Number(process.env.PORT ?? 4000);
-const frontendOrigin = process.env.FRONTEND_ORIGIN ?? "http://localhost:5173";
+const frontendOrigin = process.env.FRONTEND_ORIGIN ?? "https://dentalum.sahilkaitha2.workers.dev";
 const sessionCookieName = "dental_session";
 const patientSessionCookieName = "dental_patient_session";
 const sessionLifetimeDays = 7;
